@@ -42,6 +42,31 @@ python3 auditar.py ~/meu-projeto
 bash testes/teste.sh
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. A nota e a caixa rodam no seu computador, sem gastar IA. Você só paga se puser um agente de IA na caixa: com login, ele gasta o limite da sua assinatura; com chave de API, há cobrança por uso. Confira o preço no site oficial.
+
+- **🧠 IA:** O kit não chama IA sozinho. Se você abrir um agente na caixa e entrar com sua assinatura, o trabalho dele gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A nota do harness, os testes, a cópia sem senhas, a caixa Docker e o arquivo com as mudanças. Tudo roda no seu computador, sem gastar IA.
+- **🔌 Serviço externo:** Só se você passar uma chave, como no exemplo com ANTHROPIC_API_KEY. Aí o provedor cobra por uso. Confira o preço no site oficial.
+
+## O que vem no kit
+
+Este kit serve para rodar seu agente de IA numa caixa isolada, que se apaga no fim, e para ver, com nota de 0 a 10, o que falta proteger na configuração dele. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Caixa descartável](caixa.sh)**: copia o projeto sem os arquivos de senha mais comuns, roda o comando no Docker e apaga a caixa e a cópia no fim.
+- **[Limites da caixa](caixa.sh)**: deixa a internet desligada, salvo se você liberar, e limita memória, processador e tempo de uso.
+- **[Registro do que mudou](caixa.sh)**: conta os arquivos alterados e salva as diferenças para você ler; o projeto original só muda se você mandar aplicar.
+- **[Modo com tela](caixa.sh)**: abre o terminal dentro da caixa, para usar agentes que conversam com você ou pedem login.
+- **[Nota do seu harness](auditar.py)**: lê as configurações do Claude Code, do Codex e do DeepSeek Harness e dá nota de 0 a 10, sem alterar nada.
+- **[Diagnóstico em 6 camadas](auditar.py)**: mostra o que está certo, pela metade ou em falta, de senhas soltas a testes, e indica um kit para cada falha.
+
+**O que vem junto**
+
+- **[Teste de 18 checagens](testes/teste.sh)**: confere no seu computador se as senhas ficam fora, a internet fica fechada, o original fica intacto e a caixa some.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |

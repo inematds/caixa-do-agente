@@ -44,6 +44,31 @@ bash testes/teste.sh
 
 Flags and script output are in Portuguese: `--aplicar` = apply, `--rede` = network, `--montar` = mount, `--interativo` = interactive, `--memoria` = memory, `--tempo` = time, `--imagem` = image.
 
+## How much it costs
+
+The guide and the kit are free. The score and the box run on your computer, without using any AI. You only pay if you put an AI agent in the box: with a login, it uses up your subscription's limit; with an API key, you're charged per use. Check the price on the official website.
+
+- **🧠 AI:** The kit doesn't call AI on its own. If you open an agent in the box and sign in with your subscription, its work uses up your plan's limit.
+- **⚙️ Software, no AI:** The harness score, the tests, the copy without passwords, the Docker box and the file with the changes. Everything runs on your computer, without using any AI.
+- **🔌 External service:** Only if you pass a key, as in the example with ANTHROPIC_API_KEY. Then the provider charges per use. Check the price on the official website.
+
+## What’s in the kit
+
+This kit helps you run your AI agent in an isolated box that deletes itself at the end, and see, with a score from 0 to 10, what still needs protecting in its configuration. Here’s what you get:
+
+**The main pieces**
+
+- **[Disposable box](caixa.sh)**: copies the project without the most common secrets files, runs the command in Docker and deletes the box and the copy at the end.
+- **[Box limits](caixa.sh)**: keeps the internet off unless you allow it, and limits memory, CPU and run time.
+- **[Record of what changed](caixa.sh)**: counts the changed files and saves the diffs for you to read; the original project only changes if you tell it to apply them.
+- **[Interactive mode](caixa.sh)**: opens the terminal inside the box, so you can use agents that talk to you or ask you to log in.
+- **[Your harness score](auditar.py)**: reads the settings of Claude Code, Codex and DeepSeek Harness and gives a score from 0 to 10, without changing anything.
+- **[6-layer diagnosis](auditar.py)**: shows what is right, half done or missing, from exposed secrets to tests, and points to a kit for each gap.
+
+**What comes with it**
+
+- **[18-check test](testes/teste.sh)**: checks on your computer that secrets stay out, the internet stays closed, the original stays intact and the box disappears.
+
 ## The process, start to finish
 
 | # | Step | Command | Who |

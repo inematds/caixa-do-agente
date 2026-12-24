@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -140,7 +140,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>A caixa-do-agente é um kit gratuito para quem já usa agentes de IA no computador, como o Claude Code, o Codex ou o DeepSeek Harness. O <em>harness</em> é o software em volta do modelo: ele roda os comandos, controla as permissões e guarda o histórico. O kit dá nota de 0 a 10 ao harness que você usa e roda qualquer agente ou comando numa caixa Docker descartável, sem internet e sem os seus arquivos de senha (<code>.env</code>). Você precisa de Docker e Python 3.</p>
 </div></section>
 
@@ -210,6 +210,52 @@
     <span>Patch com as mudanças</span><span class="arr">→</span>
     <span>Container e cópia apagados</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. A nota e a caixa rodam no seu computador, sem gastar IA. Você só paga se puser um agente de IA na caixa: com login, ele gasta o limite da sua assinatura; com chave de API, há cobrança por uso. Confira o preço no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O kit não chama IA sozinho. Se você abrir um agente na caixa e entrar com sua assinatura, o trabalho dele gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>A nota do harness, os testes, a cópia sem senhas, a caixa Docker e o arquivo com as mudanças. Tudo roda no seu computador, sem gastar IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Só se você passar uma chave, como no exemplo com ANTHROPIC_API_KEY. Aí o provedor cobra por uso. Confira o preço no site oficial.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Testar se a caixa funciona</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Dar nota de 0 a 10 ao seu harness</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Rodar um comando comum na caixa, como os testes do projeto</td><td data-l="Quem faz">⚙️ programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Rodar um agente na caixa com o login da assinatura (opcional)</td><td data-l="Quem faz">🧠 seu agente de IA</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Rodar um agente na caixa com chave de API (opcional)</td><td data-l="Quem faz">🔌 API do provedor</td><td data-l="O que gasta">pode cobrar por uso</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Ler as mudanças e aplicar no projeto, se quiser</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">O kit não escolhe o modelo: isso se faz no próprio agente. Cada nova rodada com agente gasta de novo, inclusive com <code>--aplicar</code>, e o <code>--tempo</code> limita a duração, não o valor cobrado.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para rodar seu agente de IA numa caixa isolada, que se apaga no fim, e para ver, com nota de 0 a 10, o que falta proteger na configuração dele. Para isso, você recebe tudo o que está na lista abaixo. É grátis e fica numa pasta só; você roda cada peça no terminal do seu computador, com Docker e Python 3.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Caixa descartável</strong><span>copia o projeto sem os arquivos de senha mais comuns, roda o comando no Docker e apaga a caixa e a cópia no fim.</span></div></li>
+<li><div><strong>Limites da caixa</strong><span>deixa a internet desligada, salvo se você liberar, e limita memória, processador e tempo de uso.</span></div></li>
+<li><div><strong>Registro do que mudou</strong><span>conta os arquivos alterados e salva as diferenças para você ler; o projeto original só muda se você mandar aplicar.</span></div></li>
+<li><div><strong>Modo com tela</strong><span>abre o terminal dentro da caixa, para usar agentes que conversam com você ou pedem login.</span></div></li>
+<li><div><strong>Nota do seu harness</strong><span>lê as configurações do Claude Code, do Codex e do DeepSeek Harness e dá nota de 0 a 10, sem alterar nada.</span></div></li>
+<li><div><strong>Diagnóstico em 6 camadas</strong><span>mostra o que está certo, pela metade ou em falta, de senhas soltas a testes, e indica um kit para cada falha.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Teste de 18 checagens</strong><span>confere no seu computador se as senhas ficam fora, a internet fica fechada, o original fica intacto e a caixa some.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

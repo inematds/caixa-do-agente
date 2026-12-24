@@ -44,6 +44,31 @@ bash testes/teste.sh
 
 Los flags y la salida de los scripts están en portugués: `--aplicar` = aplicar, `--rede` = red, `--montar` = montar, `--interativo` = interactivo, `--memoria` = memoria, `--tempo` = tiempo, `--imagem` = imagen.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. La nota y la caja se ejecutan en tu computadora, sin gastar IA. Solo pagas si pones un agente de IA en la caja: con inicio de sesión, gasta el límite de tu suscripción; con clave de API, hay cobro por uso. Revisa el precio en el sitio oficial.
+
+- **🧠 IA:** El kit no llama a la IA por sí solo. Si abres un agente en la caja y entras con tu suscripción, su trabajo gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** La nota del harness, las pruebas, la copia sin contraseñas, la caja Docker y el archivo con los cambios. Todo se ejecuta en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** Solo si pasas una clave, como en el ejemplo con ANTHROPIC_API_KEY. En ese caso el proveedor cobra por uso. Revisa el precio en el sitio oficial.
+
+## Qué incluye el kit
+
+Este kit te ayuda a ejecutar tu agente de IA en una caja aislada, que se borra al final, y a ver, con nota de 0 a 10, qué falta proteger en su configuración. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Caja desechable](caixa.sh)**: copia el proyecto sin los archivos de contraseñas más comunes, ejecuta el comando en Docker y borra la caja y la copia al final.
+- **[Límites de la caja](caixa.sh)**: deja el internet apagado, salvo que tú lo habilites, y limita la memoria, el procesador y el tiempo de uso.
+- **[Registro de lo que cambió](caixa.sh)**: cuenta los archivos modificados y guarda las diferencias para que las leas; el proyecto original solo cambia si tú mandas aplicarlas.
+- **[Modo con pantalla](caixa.sh)**: abre la terminal dentro de la caja, para usar agentes que conversan contigo o piden iniciar sesión.
+- **[Nota de tu harness](auditar.py)**: lee las configuraciones de Claude Code, de Codex y de DeepSeek Harness y les pone nota de 0 a 10, sin modificar nada.
+- **[Diagnóstico en 6 capas](auditar.py)**: muestra qué está bien, a medias o faltante, desde contraseñas sueltas hasta pruebas, e indica un kit para cada falla.
+
+**Lo que viene incluido**
+
+- **[Prueba de 18 verificaciones](testes/teste.sh)**: comprueba en tu computadora que las contraseñas quedan fuera, el internet queda cerrado, el original queda intacto y la caja desaparece.
+
 ## El proceso, de principio a fin
 
 | # | Paso | Comando | Quién |
